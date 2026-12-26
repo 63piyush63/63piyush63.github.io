@@ -11,4 +11,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: git push https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/63piyush63/63piyush63.github.io.git HEAD:main
+      - run: git push --force-with-lease=main:0dc90fb36a13c08a524ddbca8ba59b34cd812162 https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/63piyush63/63piyush63.github.io.git HEAD:main
