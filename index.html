@@ -81,8 +81,9 @@
     background:linear-gradient(180deg,#6db4e6 0,#a9d4f0 5%,#2f7fc0 14%,#0b4a92 22%,#08306c 45%,#04204f 75%,#020f2e 100%)}
   body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
     background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMin slice'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.25' stop-color='%23dff3ff'/><stop offset='1' stop-color='%234aa8e8' stop-opacity='.2'/></linearGradient></defs><polygon points='150,95 185,45 205,70 225,30 255,100 270,110 330,110 300,250 280,420 245,640 205,790 170,640 120,420 95,250 70,110 130,110' fill='url(%23g)'/></svg>") center top/cover no-repeat}
-  h1{text-align:center;font-size:1.9rem;font-weight:900;letter-spacing:.04em;margin:18px 0 2px;color:#fff;text-shadow:0 2px 12px rgba(0,30,80,.6)}
-  h1 span{color:var(--teal)}
+  .ttl{text-align:center;font-size:1.9rem;font-weight:900;letter-spacing:.04em;margin:18px 0 2px;color:#fff;text-shadow:0 2px 12px rgba(0,30,80,.6)}
+  .ttl span{color:var(--teal)}
+  h1.pfName{margin:14px 0 0;line-height:normal}
   .sub{text-align:center;letter-spacing:.25em;font-size:.75rem;color:#e6f4ff;margin:0 0 20px;text-shadow:0 1px 6px rgba(0,30,80,.7)}
   .card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px;border:1px solid rgba(160,210,255,.22);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,10,40,.35)}
@@ -176,7 +177,7 @@ window.addEventListener('load', function(){
 <!-- PROFILE -->
 <section class="profile card" id="profile">
     <img id="pfAvatar" alt="Preyar Piyush profile photo" src="/Logo.png">
-  <div class="pfName">Preyar Piyush</div>
+  <h1 class="pfName">Preyar Piyush</h1>
   <div class="pfRole">[ ETHICAL HACKER & CYBER SECURITY EXPERT ]</div>
   <p class="pfBio">Cyber Security Expert from India. Specializing in secure architectures, penetration testing, automated systems, and advanced AI directory engines.</p>
   <div class="pfStats" id="pfStats"><span>&#128205; Lucknow, Uttar Pradesh, India</span></div>
@@ -201,7 +202,7 @@ window.addEventListener('load', function(){
     <a href="https://www.skills.google/public_profiles/4cadcd2e-946e-41da-9217-4fd2d49ff634/badges/30163614" target="_blank" rel="noopener noreferrer">Introduction to Generative AI</a>
   </div>
 </section>
-<h1>QUALITY <span>UPSCALER</span></h1>
+<h2 class="ttl">QUALITY <span>UPSCALER</span></h2>
 <div class="sub">LEARN &bull; BUILD &bull; BUILD THE FUTURE</div>
 
 <div class="tabs">
@@ -503,19 +504,6 @@ $('tVid').addEventListener('click', function(){ showTab(false); });
 window.__ok.common = 1;
 </script>
 
-<!-- ===== SCRIPT 2: profile stats ===== -->
-<script>
-(function(){
-  var box = $('pfStats');
-  function chip(t){ var s = document.createElement('span'); s.textContent = t; box.appendChild(s); }
-  fetch('https://api.github.com/users/63piyush63')
-    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
-    .then(function(d){
-      
-    }).catch(function(){});
-})();
-</script>
-
 <!-- ===== SCRIPT 3: directory search ===== -->
 <script>
 (function(){
@@ -703,8 +691,8 @@ window.__ok.common = 1;
     if (aiReady) return aiReady;
     aiReady = (async function(){
       if (typeof tf === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
-      if (typeof Upscaler === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/upscaler@latest/dist/browser/umd/upscaler.min.js');
-      if (typeof DefaultUpscalerJSModel === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/@upscalerjs/default-model@latest/dist/umd/index.min.js');
+      if (typeof Upscaler === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/upscaler@1.0.0/dist/browser/umd/upscaler.min.js');
+      if (typeof DefaultUpscalerJSModel === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/@upscalerjs/default-model@1.0.0/dist/umd/index.min.js');
       if (typeof Upscaler === 'undefined' || typeof DefaultUpscalerJSModel === 'undefined') throw new Error('AI model not available');
     })();
     aiReady.catch(function(){ aiReady = null; });
