@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preyar Labs: 10 cyber security rooms</title>
+<meta name="description" content="10 beginner cyber security practice rooms in Hinglish, by Preyar Piyush.">
+<link rel="canonical" href="https://63piyush63.github.io/labs.html">
+<style>
+body{margin:0 auto;max-width:640px;padding:16px;background:#031a4a;color:#eaf4ff;font-family:system-ui,sans-serif;line-height:1.5}
+h1{text-align:center;margin:12px 0}h1 span,a{color:#35e0d2}
+.c{background:#06255e;border:1px solid rgba(160,210,255,.25);border-radius:14px;padding:14px;margin:12px 0}
+.c.done{border-color:#2fd0c8}summary{font-weight:700;cursor:pointer}p{white-space:pre-wrap;word-break:break-word}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #35e0d2;background:#020f2e;color:#fff;font-size:16px}
+button{margin:8px 6px 0 0;padding:10px 18px;border:0;border-radius:999px;background:#2fd0c8;color:#032033;font-weight:700;font-size:15px}
+progress{width:100%}canvas{width:100%;border-radius:10px;margin-top:10px}[hidden]{display:none}
+</style></head><body data-flag="PP{source_dekho}">
+<a href="/">&larr; Portfolio</a>
+<h1>PREYAR <span>LABS</span></h1>
+<p>Das chhote sawaal. Sabak padhiye, jawab likhiye, atak jaayein to hint lijiye.</p>
+<div id="count"></div><progress id="bar" max="10" value="0"></progress>
+<div id="rooms"></div>
+<section class="c" id="cert" hidden><h2>Badhai ho! Aapne 10/10 rooms solve kiye</h2>
+<input id="name" maxlength="40" placeholder="Certificate par aapka naam"><button id="make">Certificate banayein</button>
+<canvas id="cv" width="1200" height="850" hidden></canvas><a id="dl" hidden download="preyar-labs-certificate.png">Download karein</a></section>
+<script>
+var R=[{"t": "Linux Basics", "l": "Linux mein ls command folder ki files dikhata hai. Dot (.) se shuru hone wali files chhupi rehti hain.", "q": "Chhupi files samet sab dikhane wala command likhein.", "h": "ls ke saath -a", "a": ["5c1fa7f4f5a9dc65179c7eb464b22c7d8f4c2582e2f5e3d375a62474e936bfc1", "1de700c29687cae34561545f50d3c8b3d9afe88e04cc11069f8a6dc6e4ce9464", "e1b09128c5cdce9600fb30d2f686871e0fa68acf819e61f43f11ef3ccef61529"]}, {"t": "Base64", "l": "Base64 data ko likhne ka tareeka hai. Yeh encryption nahi hai, koi bhi wapas padh sakta hai.", "q": "Decode karein: cHJleWFy", "h": "Online ya browser mein atob()", "a": ["715edaa64d659859b2e0e1ad568a51e164c6a99cd6f5cba3a08da3f507fec3c5"]}, {"t": "Caesar Cipher", "l": "Purana cipher: har letter ko kuch kadam aage khiska dete hain.", "q": "3 kadam wala code kholein: KDFNHU", "h": "K se 3 peeche H", "a": ["e7d3685715939842749cc27b38d0ccb9706d4d14a5304ef9eee093780eab5df9"]}, {"t": "Ports", "l": "Port batata hai ki computer par kaunsi service sun rahi hai.", "q": "HTTPS ka default port kya hai?", "h": "80 HTTP ka hai", "a": ["6d05621ab7cb7b4fb796ca2ffbe1a141e0d4319d3deb6a05322b9de85d69b923"]}, {"t": "Binary", "l": "Computer 0 aur 1 samajhta hai. 8 bit se ek letter banta hai.", "q": "Padhein: 01001011 01000101 01011001", "h": "01000001 = A", "a": ["2c70e12b7a0646f92279f427c7b38e7334d8e5389cff167a1dc30e73f826b683"]}, {"t": "View Source", "l": "Website ka HTML koi bhi dekh sakta hai, isliye usmein secret nahi rakhte.", "q": "Is page ke source mein chhupa flag dhoondhein.", "h": "view-source: lagayein aur \"PP{\" search karein", "a": ["2788c8127711e9e4090d81f11a887573643e88c8ca3882e647ccbb1510d118b9"]}, {"t": "HTTP Status", "l": "Server har request ka ek number code bhejta hai.", "q": "\"Forbidden\" ka status code kya hai?", "h": "4 se shuru hota hai", "a": ["d26eae87829adde551bf4b852f9da6b8c3c2db9b65b8b68870632a2db5f53e00"]}, {"t": "Phishing", "l": "Asli domain address ke aakhri hisse se pehchana jata hai.", "q": "paypal.com.secure-login.example ka asli domain kya hai?", "h": "Daayein se padhein", "a": ["c93e24935b78d42f08df2c0cb08be59a3fc2cd787fb9880a1b344f3561cd84d9"]}, {"t": "Log Analysis", "l": "Log mein baar-baar fail login brute force ka ishara hai.", "q": "Log:\n198.51.100.4 login OK\n203.0.113.7 FAILED\n203.0.113.7 FAILED\n198.51.100.9 FAILED\n203.0.113.7 FAILED\nHamlavar IP kaunsa lagta hai?", "h": "FAILED ginein", "a": ["fec52565aa0cf18f57d7cf5b3ac728503b8992d2d6f7d46da1d1201090902b02"]}, {"t": "Hashing", "l": "Hash ek taraf ka fingerprint hai, ise seedha wapas nahi khola jata.", "q": "MD5 hash mein kitne hex characters hote hain?", "h": "128 bit, har character 4 bit", "a": ["e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b"]}], KEY='preyar_labs', done=[];
+try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
+async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),function(n){return n.toString(16).padStart(2,'0')}).join('')}
+function update(){var n=R.filter(function(r,i){return done.indexOf(i)>-1}).length;
+document.getElementById('count').textContent=n+' / 10 rooms solved';document.getElementById('bar').value=n;document.getElementById('cert').hidden=n<10}
+R.forEach(function(r,i){
+var d=el('details');d.className='c';var s=el('summary','Room '+(i+1)+': '+r.t);d.appendChild(s);
+d.appendChild(el('p',r.l));d.appendChild(el('p',r.q));
+var f=el('form'),inp=el('input'),ok=el('button','Submit'),hint=el('button','Hint'),msg=el('p');
+inp.placeholder='Jawab';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');hint.type='button';
+f.append(inp,ok,hint,msg);d.appendChild(f);
+function solved(){d.classList.add('done');s.textContent='\u2714 Room '+(i+1)+': '+r.t}
+if(done.indexOf(i)>-1)solved();
+hint.onclick=function(){msg.textContent='Hint: '+r.h};
+f.onsubmit=async function(e){e.preventDefault();
+var h=await sha(inp.value.trim().toLowerCase().replace(/\s+/g,' '));
+if(r.a.indexOf(h)<0){msg.textContent='Galat jawab, dobara koshish karein.';return}
+msg.textContent='Sahi jawab!';if(done.indexOf(i)<0)done.push(i);
+try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+solved();update()};
+document.getElementById('rooms').appendChild(d)});
+document.getElementById('make').onclick=function(){
+var name=document.getElementById('name').value.trim();if(!name)return;
+var c=document.getElementById('cv'),x=c.getContext('2d');
+x.fillStyle='#031a4a';x.fillRect(0,0,1200,850);x.strokeStyle='#35e0d2';x.lineWidth=10;x.strokeRect(30,30,1140,790);x.textAlign='center';
+function t(s,y,size,col){x.fillStyle=col||'#eaf4ff';x.font='bold '+size+'px system-ui,sans-serif';x.fillText(s,600,y,1060)}
+t('PREYAR LABS',150,44,'#35e0d2');t('Certificate of Completion',260,62);t('This certifies that',350,28);t(name,450,72,'#ffd54a');
+t('completed all 10 beginner cyber security practice rooms',540,30);t(new Date().toLocaleDateString('en-IN',{dateStyle:'long'}),620,28);
+t('Preyar Piyush, creator',710,30);t('Practice certificate. Not an accredited or verified qualification.',780,22,'#9cc0e8');
+c.hidden=false;var a=document.getElementById('dl');a.href=c.toDataURL('image/png');a.hidden=false};
+update();
+</script></body></html>
