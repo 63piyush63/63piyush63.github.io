@@ -470,9 +470,11 @@ window.addEventListener('load', function(){
 <!-- ===== SCRIPT 1: common helpers and tabs ===== -->
 <script>
 var $ = function(id){ return document.getElementById(id); };
+var SRI = {'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js': 'sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre', 'https://cdn.jsdelivr.net/npm/upscaler@1.0.0/dist/browser/umd/upscaler.min.js': 'sha384-QMCS4oRU0yhc/triRbY4mcIreg38XzA/8NNuZfTWWvv/km8cX/L63yLb3hh0IaA3', 'https://cdn.jsdelivr.net/npm/@upscalerjs/default-model@1.0.0/dist/umd/index.min.js': 'sha384-GBfBtFQvD01K2rgUfQyn9FasV6Lq+6aKOkoE7a+lghzwzdz+la3ct/nXp/t9EfOR', 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js': 'sha384-HJcOheArWWImG8iIDY0pbuK4nyRXZYGkzfaCq+ghw2CcjBlDShKWGpC9sTL42Lcu', 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js': 'sha384-77TSno5UBOIFbP0dHjJN2umKfrf22jDQ8tKw2BfJqKvoJfUsWnmtW6a5LlkDVdNu'};
 function loadScript(url){
   return new Promise(function(res, rej){
     var s = document.createElement('script');
+    if (SRI[url]){ s.integrity = SRI[url]; s.crossOrigin = 'anonymous'; }
     s.src = url; s.async = true;
     s.onload = function(){ res(); };
     s.onerror = function(){ rej(new Error('Could not load ' + url)); };
