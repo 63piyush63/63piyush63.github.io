@@ -1,56 +1,207 @@
 <!DOCTYPE html>
-<html lang="hi-Latn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Preyar Labs: 10 cyber security rooms</title>
-<meta name="description" content="10 beginner cyber security practice rooms in Hinglish, by Preyar Piyush.">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preyar Labs: Operation NovaCorp</title>
+<meta name="description" content="A 24-mission hands-on cyber security game by Preyar Piyush. Practise on a simulated company.">
 <link rel="canonical" href="https://63piyush63.github.io/labs.html">
 <style>
-body{margin:0 auto;max-width:640px;padding:16px;background:#031a4a;color:#eaf4ff;font-family:system-ui,sans-serif;line-height:1.5}
-h1{text-align:center;margin:12px 0}h1 span,a{color:#35e0d2}
-.c{background:#06255e;border:1px solid rgba(160,210,255,.25);border-radius:14px;padding:14px;margin:12px 0}
-.c.done{border-color:#2fd0c8}summary{font-weight:700;cursor:pointer}p{white-space:pre-wrap;word-break:break-word}
-input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #35e0d2;background:#020f2e;color:#fff;font-size:16px}
-button{margin:8px 6px 0 0;padding:10px 18px;border:0;border-radius:999px;background:#2fd0c8;color:#032033;font-weight:700;font-size:15px}
-progress{width:100%}canvas{width:100%;border-radius:10px;margin-top:10px}[hidden]{display:none}
-</style></head><body data-flag="PP{source_dekho}">
+body{margin:0 auto;max-width:660px;padding:16px;background:#05080d;color:#d6e2ee;font:15px/1.55 system-ui,sans-serif}
+a{color:#35e0d2}h1{font:800 1.6rem ui-monospace,monospace;text-align:center;color:#3dff8b;margin:14px 0 4px}
+details{border:1px solid #1d3a2c;border-radius:12px;padding:12px;margin:12px 0;background:#0a1118}
+details.done{border-color:#3dff8b}summary{font-weight:700;cursor:pointer}
+.box,pre{background:#000;border:1px solid #1d3a2c;border-radius:8px;padding:10px;margin:10px 0;font:12.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;max-height:230px;overflow:auto;color:#9dffc4}
+input{box-sizing:border-box;width:100%;background:#000;color:#fff;border:1px solid #35e0d2;border-radius:8px;padding:10px;font:16px ui-monospace,monospace;margin-top:8px}
+button{background:#3dff8b;color:#03150a;border:0;border-radius:8px;padding:9px 14px;margin:8px 6px 0 0;font-weight:700}
+button.alt{background:#132231;color:#d6e2ee}.flag{color:#ffd54a;font-weight:700}
+progress{width:100%}canvas{width:100%;margin-top:10px}[hidden]{display:none}
+.mail span{border-bottom:1px dashed #456;cursor:pointer}.mail span.hit{background:#7a1f1f}
+</style></head><body>
 <a href="/">&larr; Portfolio</a>
-<h1>PREYAR <span>LABS</span></h1>
-<p>Das chhote sawaal. Sabak padhiye, jawab likhiye, atak jaayein to hint lijiye.</p>
-<div id="count"></div><progress id="bar" max="10" value="0"></progress>
+<h1>OPERATION NOVACORP</h1>
+<p>NovaCorp is a made-up company that hired you to test its security. Complete 24 missions, from first recon to the final server. Everything is simulated inside this page.</p>
+<div id="count"></div><progress id="bar" max="24" value="0"></progress>
 <div id="rooms"></div>
-<section class="c" id="cert" hidden><h2>Badhai ho! Aapne 10/10 rooms solve kiye</h2>
-<input id="name" maxlength="40" placeholder="Certificate par aapka naam"><button id="make">Certificate banayein</button>
-<canvas id="cv" width="1200" height="850" hidden></canvas><a id="dl" hidden download="preyar-labs-certificate.png">Download karein</a></section>
+<details class="done" id="cert" open hidden><summary>All 24 missions complete</summary>
+<input id="name" maxlength="40" placeholder="Your name for the certificate"><button id="make">Create certificate</button>
+<canvas id="cv" width="1200" height="850" hidden></canvas><a id="dl" hidden download="preyar-labs-certificate.png">Download certificate</a></details>
+<p><a href="https://tryhackme.com/adventofcyber26" rel="noopener">Want real virtual machines? Try TryHackMe's Advent of Cyber &rarr;</a></p>
+<p><small>Practise only on systems you own or have written permission to test.</small></p>
 <script>
-var R=[{"t": "Linux Basics", "l": "Linux mein ls command folder ki files dikhata hai. Dot (.) se shuru hone wali files chhupi rehti hain.", "q": "Chhupi files samet sab dikhane wala command likhein.", "h": "ls ke saath -a", "a": ["5c1fa7f4f5a9dc65179c7eb464b22c7d8f4c2582e2f5e3d375a62474e936bfc1", "1de700c29687cae34561545f50d3c8b3d9afe88e04cc11069f8a6dc6e4ce9464", "e1b09128c5cdce9600fb30d2f686871e0fa68acf819e61f43f11ef3ccef61529"]}, {"t": "Base64", "l": "Base64 data ko likhne ka tareeka hai. Yeh encryption nahi hai, koi bhi wapas padh sakta hai.", "q": "Decode karein: cHJleWFy", "h": "Online ya browser mein atob()", "a": ["715edaa64d659859b2e0e1ad568a51e164c6a99cd6f5cba3a08da3f507fec3c5"]}, {"t": "Caesar Cipher", "l": "Purana cipher: har letter ko kuch kadam aage khiska dete hain.", "q": "3 kadam wala code kholein: KDFNHU", "h": "K se 3 peeche H", "a": ["e7d3685715939842749cc27b38d0ccb9706d4d14a5304ef9eee093780eab5df9"]}, {"t": "Ports", "l": "Port batata hai ki computer par kaunsi service sun rahi hai.", "q": "HTTPS ka default port kya hai?", "h": "80 HTTP ka hai", "a": ["6d05621ab7cb7b4fb796ca2ffbe1a141e0d4319d3deb6a05322b9de85d69b923"]}, {"t": "Binary", "l": "Computer 0 aur 1 samajhta hai. 8 bit se ek letter banta hai.", "q": "Padhein: 01001011 01000101 01011001", "h": "01000001 = A", "a": ["2c70e12b7a0646f92279f427c7b38e7334d8e5389cff167a1dc30e73f826b683"]}, {"t": "View Source", "l": "Website ka HTML koi bhi dekh sakta hai, isliye usmein secret nahi rakhte.", "q": "Is page ke source mein chhupa flag dhoondhein.", "h": "view-source: lagayein aur \"PP{\" search karein", "a": ["2788c8127711e9e4090d81f11a887573643e88c8ca3882e647ccbb1510d118b9"]}, {"t": "HTTP Status", "l": "Server har request ka ek number code bhejta hai.", "q": "\"Forbidden\" ka status code kya hai?", "h": "4 se shuru hota hai", "a": ["d26eae87829adde551bf4b852f9da6b8c3c2db9b65b8b68870632a2db5f53e00"]}, {"t": "Phishing", "l": "Asli domain address ke aakhri hisse se pehchana jata hai.", "q": "paypal.com.secure-login.example ka asli domain kya hai?", "h": "Daayein se padhein", "a": ["c93e24935b78d42f08df2c0cb08be59a3fc2cd787fb9880a1b344f3561cd84d9"]}, {"t": "Log Analysis", "l": "Log mein baar-baar fail login brute force ka ishara hai.", "q": "Log:\n198.51.100.4 login OK\n203.0.113.7 FAILED\n203.0.113.7 FAILED\n198.51.100.9 FAILED\n203.0.113.7 FAILED\nHamlavar IP kaunsa lagta hai?", "h": "FAILED ginein", "a": ["fec52565aa0cf18f57d7cf5b3ac728503b8992d2d6f7d46da1d1201090902b02"]}, {"t": "Hashing", "l": "Hash ek taraf ka fingerprint hai, ise seedha wapas nahi khola jata.", "q": "MD5 hash mein kitne hex characters hote hain?", "h": "128 bit, har character 4 bit", "a": ["e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b"]}], KEY='preyar_labs', done=[];
+var KEY='preyar_labs_v3', done=[];
 try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
-function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
-async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),function(n){return n.toString(16).padStart(2,'0')}).join('')}
-function update(){var n=R.filter(function(r,i){return done.indexOf(i)>-1}).length;
-document.getElementById('count').textContent=n+' / 10 rooms solved';document.getElementById('bar').value=n;document.getElementById('cert').hidden=n<10}
-R.forEach(function(r,i){
-var d=el('details');d.className='c';var s=el('summary','Room '+(i+1)+': '+r.t);d.appendChild(s);
-d.appendChild(el('p',r.l));d.appendChild(el('p',r.q));
-var f=el('form'),inp=el('input'),ok=el('button','Submit'),hint=el('button','Hint'),msg=el('p');
-inp.placeholder='Jawab';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');hint.type='button';
-f.append(inp,ok,hint,msg);d.appendChild(f);
-function solved(){d.classList.add('done');s.textContent='\u2714 Room '+(i+1)+': '+r.t}
-if(done.indexOf(i)>-1)solved();
-hint.onclick=function(){msg.textContent='Hint: '+r.h};
-f.onsubmit=async function(e){e.preventDefault();
-var h=await sha(inp.value.trim().toLowerCase().replace(/\s+/g,' '));
-if(r.a.indexOf(h)<0){msg.textContent='Galat jawab, dobara koshish karein.';return}
-msg.textContent='Sahi jawab!';if(done.indexOf(i)<0)done.push(i);
-try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
-solved();update()};
-document.getElementById('rooms').appendChild(d)});
+function el(t,x,c){var e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function ask(box,ph,label,fn){var f=el('form'),i=el('input');i.placeholder=ph;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');f.append(i,el('button',label));f.onsubmit=function(e){e.preventDefault();fn(i.value.trim(),i)};box.appendChild(f);return i}
+function screen(box,start){var p=el('pre',start);box.appendChild(p);return function(t,replace){p.textContent=replace?t:p.textContent+'\n'+t;p.scrollTop=p.scrollHeight}}
+function term(box,intro,run){var out=screen(box,intro);ask(box,'type a command','Run',function(v,i){i.value='';if(!v)return;out('$ '+v);out(run(v.replace(/\s+/g,' ')))})}
+function rot13(s){return s.replace(/[a-z]/gi,function(c){var b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b)})}
+
+var LOG=[];for(var n=0;n<120;n++)LOG.push('09:'+String(n%60).padStart(2,'0')+' 198.51.100.'+(n%9+10)+' login user'+(n%7)+(n%11?' OK':' FAILED'));
+for(n=0;n<14;n++)LOG.splice(20+n*5,0,'10:'+String(n+10)+' 203.0.113.77 login admin FAILED');
+LOG.splice(95,0,'10:31 203.0.113.77 login admin OK');
+for(n=0;n<9;n++)LOG.splice(40+n*3,0,'10:'+(40+n)+' 192.0.2.50 login root FAILED');
+
+var M=[
+['Hidden file','You have a shell on a NovaCorp laptop. Find the note someone tried to hide. Start with: help','Files whose names start with a dot are hidden from a plain ls.',function(b,win){
+ term(b,'novacorp-laptop $',function(c){
+  if(c==='help')return 'commands: ls, cat <file>';
+  if(c==='ls')return 'report.txt  todo.txt';
+  if(/^ls -[al]*a[al]*$/.test(c))return '.  ..  .server-note  report.txt  todo.txt';
+  if(c==='cat todo.txt')return '- remove my password note!';
+  if(c==='cat report.txt')return 'Quarterly report: nothing here.';
+  if(c==='cat .server-note'){win('PP{dot_files_talk}');return 'Server password: n0va-r00t  (keep this for mission 10)'}
+  return 'command or file not found'})}],
+['Forgotten page','Browse the company site. Some pages are not linked, but the site may tell you about them.','Every website can have a robots.txt file.',function(b,win){
+ var out=screen(b,'novacorp.lab/  ->  Welcome to NovaCorp!');
+ ask(b,'path, for example /about','Go',function(p){p='/'+p.replace(/^\/+|\/+$/g,'');
+  var pages={'/':'Welcome to NovaCorp!','/about':'We value security.','/robots.txt':'User-agent: *\nDisallow: /old-backup'};
+  if(p==='/old-backup'){win('PP{robots_are_not_locks}');pages[p]='BACKUP FOLDER (should never be public)'}
+  out('GET '+p+'\n'+(pages[p]||'404 not found'),true)})}],
+['Two locks','An intercepted message was disguised twice. Use the tools in the right order.','The last disguise applied is the first one to remove. It looks like Base64.',function(b,win){
+ var start=btoa(rot13('the meeting code is FALCON')),cur=start,out=screen(b,cur);
+ [['Base64 decode',function(s){try{return atob(s)}catch(e){return null}}],['ROT13',rot13],['Reverse',function(s){return s.split('').reverse().join('')}],['Reset',function(){return start}]].forEach(function(t){
+  var x=el('button',t[0],'alt');x.type='button';x.onclick=function(){var r=t[1](cur);if(r===null){out(cur+'\n(not valid Base64)',true);return}cur=r;out(cur,true);if(cur==='the meeting code is FALCON')win('PP{encoding_is_not_encryption}')};b.appendChild(x)})}],
+['Cookie thief','The staff portal trusts a cookie stored in your own browser. Become an administrator.','Edit the value after role= and reload.',function(b,win){
+ var out=screen(b,'You are signed in as: user\nAdmin panel: ACCESS DENIED');
+ var i=ask(b,'cookie','Save cookie and reload',function(v){
+  if(/^role=admin;?$/i.test(v)){win('PP{never_trust_the_client}');out('You are signed in as: admin\nAdmin panel: OPEN',true)}else out('Admin panel: ACCESS DENIED',true)});i.value='role=user'}],
+['Login bypass','This old login pastes your text straight into its database query. Sign in as admin without the password.','A single quote ends the text. Two dashes turn the rest into a comment.',function(b,win){
+ var out=screen(b,"SELECT * FROM users WHERE name='' AND pass=''");
+ var u=el('input'),p=el('input'),go=el('button','Log in');u.placeholder='username';p.placeholder='password';u.setAttribute('autocapitalize','off');
+ function q(){return "SELECT * FROM users WHERE name='"+u.value+"' AND pass='"+p.value+"'"}
+ u.oninput=p.oninput=function(){out(q(),true)};
+ go.onclick=function(){var v=u.value.replace(/[\u2018\u2019]/g,"'").trim();
+  if(/^admin'\s*(--|#)/i.test(v)||/^(admin)?'\s*or\s*'?1'?\s*=\s*'?1'?\s*(--|#)/i.test(v)){win('PP{use_prepared_statements}');out(q()+'\n\nWelcome, admin. The password check was commented out.',true)}else out(q()+'\n\nLogin failed.',true)};
+ b.append(u,p,go)}],
+['Other people\'s invoices','You are customer 1042. Look at what else the server will hand you.','Change the number. Who do you think got the very first one?',function(b,win){
+ var out=screen(b,'novacorp.lab/invoice?id=1042\nYour invoice: Rs 499');
+ var i=ask(b,'invoice id','Open',function(v){var t='No invoice with that id.';
+  if(v==='1042')t='Your invoice: Rs 499';else if(v==='1041')t='Invoice of another customer: Rs 1,250';
+  if(v==='1'){t='INTERNAL: administrator account invoice';win('PP{check_who_owns_it}')}
+  out('novacorp.lab/invoice?id='+v+'\n'+t,true)});i.value='1042'}],
+['Log hunter','Someone broke into the admin account. Search the server log and report the IP address that got in.','Try: grep FAILED, then grep "admin OK"',function(b,win){
+ term(b,LOG.length+' lines in auth.log\ncommands: grep <text>, report <ip>',function(c){
+  var m=c.match(/^grep ["']?(.+?)["']?$/i);
+  if(m){var h=LOG.filter(function(l){return l.toLowerCase().indexOf(m[1].toLowerCase())>-1});return h.slice(-30).join('\n')+'\n('+h.length+' matches)'}
+  if(/^report /.test(c)){if(c.slice(7).trim()==='203.0.113.77'){win('PP{fail_fail_fail_success}');return 'Correct. IP blocked.'}return 'That address did not break into admin.'}
+  return 'commands: grep <text>, report <ip>'})}],
+['Spot the phish','Tap the three things in this email that give the scam away.','Check the sender, the pressure and where the link really goes.',function(b,win){
+ var box=el('div',null,'box mail'),found=0,msg=el('p');
+ [['From: ',0],['IT Support <help@novacorp-security.example>',1],['\nTo: you\nSubject: Password\n\nDear employee,\n',0],['Your account will be DELETED in 30 minutes!',1],['\nPlease sign in to keep it:\n',0],['novacorp.lab  (really goes to novacorp.lab.reset-now.example)',1],['\n\nThanks',0]].forEach(function(x){
+  if(!x[1]){box.appendChild(document.createTextNode(x[0]));return}
+  var s=el('span',x[0]);s.onclick=function(){if(s.className)return;s.className='hit';found++;msg.textContent=found+' of 3 red flags';if(found===3)win('PP{stop_look_then_click}')};box.appendChild(s)});
+ b.append(box,msg)}],
+['Weak password','You may test an employee password. Clues from his public profile: dog named Bruno, joined in 2019.','People often join a pet name and a year, in lower case.',function(b,win){
+ var tries=0,out=screen(b,'Target: ravi\nAttempts: 0');
+ ask(b,'password guess','Try',function(v){tries++;if(v==='bruno2019'){win('PP{pets_are_not_passwords}');out('Attempts: '+tries+'\nPASSWORD FOUND',true)}else out('Attempts: '+tries+'\nWrong password',true)})}],
+['Final server','Find the server\'s open ports, then connect to the odd one using what you learned in mission 1.','Scan 10.0.0.5 first. Then use: nc 10.0.0.5 <port>',function(b,win){
+ var auth=false;
+ term(b,'commands: nmap <ip>, nc <ip> <port>',function(c){
+  if(auth){auth=false;if(c==='n0va-r00t'){win('PP{novacorp_is_yours}');return 'ACCESS GRANTED. Report delivered. Well done.'}return 'Wrong password. Connection closed.'}
+  if(c==='nmap 10.0.0.5')return 'PORT      STATE  SERVICE\n22/tcp    open   ssh\n80/tcp    open   http\n31337/tcp open   unknown';
+  if(c==='nc 10.0.0.5 31337'){auth=true;return 'NovaCorp maintenance. Password:'}
+  return 'nothing happened'})}],
+['File permissions','A backup script can be changed by anyone on this server. Check it, then lock it: the owner may do everything, the group may read and run, others get nothing.','r=4, w=2, x=1. Add them for owner, group and others.',function(b,win){
+ var mode='-rwxrwxrwx';term(b,'commands: ls -l, chmod <number> backup.sh',function(c){
+  if(c==='ls -l')return mode+'  root staff  backup.sh';
+  if(c==='chmod 750 backup.sh'){mode='-rwxr-x---';win('PP{least_privilege}');return 'Permissions updated.'}
+  if(/^chmod /.test(c))return 'Changed, but that is not the permission asked for.';return 'command not found'})}],
+['Cross-site scripting','This guestbook puts visitor comments into the page without cleaning them. Prove that your comment could run code. (The page only checks your text and never runs it.)','HTML can run JavaScript through a script tag or an event such as onerror.',function(b,win){
+ var out=screen(b,'Guestbook: no comments yet');ask(b,'your comment','Post',function(v){
+  if(/<script[\s>]|<[a-z]+[^>]*\son[a-z]+\s*=/i.test(v)){win('PP{escape_your_output}');out('A vulnerable site would RUN this in every visitor\'s browser:\n'+v,true)}else out('Comment: '+v,true)})}],
+['Path traversal','The help viewer opens any file name you give it. Read the server\'s user list at /etc/passwd.','../ means: go up one folder.',function(b,win){
+ var out=screen(b,'view?file=help.txt\nWelcome to the help page.');ask(b,'file name','Open',function(v){var t='File not found';
+  if(v==='help.txt')t='Welcome to the help page.';
+  if(/^(\.\.\/){2,}etc\/passwd$/.test(v)){t='root:x:0:0:root:/root:/bin/bash\nravi:x:1000:1000::/home/ravi:/bin/bash';win('PP{validate_file_paths}')}
+  out('view?file='+v+'\n'+t,true)})}],
+['Dictionary attack','A leaked database holds a SHA-256 hash of a password. Hashes cannot be reversed, but you can hash guesses and compare. It is one of: dragon, monkey, sunshine, welcome.','Try each word and compare the first characters.',function(b,win){
+ var target=null,out=screen(b,'calculating target...');
+ function h(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(x){return Array.from(new Uint8Array(x),function(n){return n.toString(16).padStart(2,'0')}).join('')})}
+ h('sunshine').then(function(x){target=x;out('target: '+x,true)});
+ ask(b,'word to hash','Hash it',function(v){h(v).then(function(x){out(v+' -> '+x.slice(0,24)+'...');if(x===target){out('MATCH');win('PP{slow_salted_hashes}')}})})}],
+['Chatty server','Look at the headers the web server sends back. Report the software version it should not be telling you.','Use curl -I, then: report <software/version>',function(b,win){
+ term(b,'commands: curl -I novacorp.lab, report <text>',function(c){
+  if(c.toLowerCase()==='curl -i novacorp.lab')return 'HTTP/1.1 200 OK\nServer: Apache/2.4.49\nContent-Type: text/html';
+  if(c.toLowerCase()==='report apache/2.4.49'){win('PP{hide_the_banner}');return 'Correct. That old version has a publicly known path traversal flaw (CVE-2021-41773).'}return 'not quite'})}],
+['DNS clues','DNS records are public. Find the secret someone left in one of NovaCorp\'s records.','Ask for the TXT records.',function(b,win){
+ term(b,'commands: dig novacorp.lab <A|MX|TXT>',function(c){c=c.toLowerCase();
+  if(c==='dig novacorp.lab a')return 'novacorp.lab. A 10.0.0.5';if(c==='dig novacorp.lab mx')return 'novacorp.lab. MX mail.novacorp.lab';
+  if(c==='dig novacorp.lab txt'){win('PP{dns_is_public}');return 'novacorp.lab. TXT "temp vpn code: 4471 - delete later"'}return 'usage: dig novacorp.lab <A|MX|TXT>'})}],
+['Packet sniffing','You captured traffic on an open Wi-Fi. Someone logged in without encryption. Type the password you find.','Look for the FTP commands USER and PASS.',function(b,win){
+ screen(b,'1  DNS  query novacorp.lab\n2  TLS  Client Hello (encrypted)\n3  FTP  220 ready\n4  FTP  USER meena\n5  FTP  PASS Monsoon#88\n6  FTP  230 logged in\n7  TLS  Application Data (encrypted)');
+ var out=screen(b,'');ask(b,'password','Submit',function(v){if(v==='Monsoon#88'){win('PP{encrypt_in_transit}');out('Correct.',true)}else out('No.',true)})}],
+['Photo metadata','An employee posted a photo online. Find out in which city it was taken.','Read the metadata, then: report <city>',function(b,win){
+ term(b,'commands: ls, exiftool photo.jpg, report <city>',function(c){
+  if(c==='ls')return 'photo.jpg';if(c==='exiftool photo.jpg')return 'Camera: PhoneCam 12\nDate: 2026:11:02 18:20\nGPS: 26.8467 N, 80.9462 E\n(These coordinates are in the capital of Uttar Pradesh.)';
+  if(c.toLowerCase()==='report lucknow'){win('PP{strip_your_metadata}');return 'Correct.'}return 'not quite'})}],
+['Secrets in history','A developer deleted an API key from the code. Git still remembers. Find the key and submit it.','git log shows the commits. git show <id> shows what changed.',function(b,win){
+ term(b,'commands: git log, git show <id>, submit <key>',function(c){
+  if(c==='git log')return 'c3f9 remove key from config\na1b2 add payment config\n9d0e first commit';
+  if(c==='git show a1b2')return '+ API_KEY = "nc_test_7Q2X9"';if(c==='git show c3f9')return '- API_KEY = (value removed)\n+ API_KEY = os.environ["API_KEY"]';
+  if(c==='submit nc_test_7Q2X9'){win('PP{rotate_leaked_keys}');return 'Correct. A leaked key must be replaced, not just deleted.'}return 'nothing found'})}],
+['Become root','You are a normal user. Check what you are allowed to run with sudo, then get a root shell.','find can run other programs with -exec.',function(b,win){
+ term(b,'user@server $',function(c){
+  if(c==='whoami')return 'user';if(c==='sudo -l')return '(root) NOPASSWD: /usr/bin/find';
+  if(/^sudo (\/usr\/bin\/)?find \S+( .*)?-exec (\/bin\/)?(ba)?sh \\?;( -quit)?$/.test(c)){win('PP{audit_your_sudo_rules}');return '# whoami\nroot'}
+  return 'try: whoami, sudo -l'})}],
+['Firewall','NovaCorp runs a public website. Open ports: 23 (telnet), 80 (http), 443 (https), 3306 (database). Type the ports that should be closed to the internet.','Visitors only need the website. Telnet is unencrypted.',function(b,win){
+ var out=screen(b,'Firewall: all four ports open');ask(b,'ports to close, comma separated','Apply',function(v){var a=v.split(/[ ,]+/).filter(Boolean).sort().join();
+  if(a==='23,3306'){win('PP{expose_only_what_you_need}');out('Rules applied. Only the website is reachable.',true)}else out('Something is still exposed, or the website is now down.',true)})}],
+['Disguised file','A file called notes.txt will not open as text. Its first bytes tell the truth. What type of file is it?','50 4E 47 are the letters P N G.',function(b,win){
+ screen(b,'$ xxd notes.txt | head -1\n00000000: 89 50 4E 47 0D 0A 1A 0A');
+ var out=screen(b,'');ask(b,'file type','Submit',function(v){if(/^\.?png( image)?$/i.test(v)){win('PP{check_magic_bytes}');out('Correct.',true)}else out('No.',true)})}],
+['The phone call','Someone calls: "I am from IT. Your account is under attack. Read me the OTP right now." What do you do?','Real support staff do not need your OTP.',function(b,win){
+ var out=screen(b,'Ringing...');[['Read the OTP quickly',0],['Hang up and call IT on the official number',1],['Ask for their name, then read the OTP',0]].forEach(function(o){
+  var x=el('button',o[0],'alt');x.type='button';x.onclick=function(){if(o[1]){win('PP{verify_then_trust}');out('Correct. You checked through a channel you already trust.',true)}else out('The caller now has your account. Try again.',true)};b.appendChild(x)})}],
+['Incident response','The server is infected. Tap the four steps in the correct order.','First know what happened, then stop it spreading.',function(b,win){
+ var order=['Identify','Contain','Eradicate','Recover'],n=0,out=screen(b,'Order: ');
+ ['Recover','Contain','Identify','Eradicate'].forEach(function(t){var x=el('button',t,'alt');x.type='button';x.onclick=function(){
+  if(t===order[n]){n++;out('Order: '+order.slice(0,n).join(' > '),true);if(n===4)win('PP{stay_calm_follow_the_plan}')}else{n=0;out('Wrong order, start again.\nOrder: ',true)}};b.appendChild(x)})}]
+];
+var L=[
+['Linux hides names that begin with a dot. Attackers and admins both leave things there.','Never store passwords in files.'],
+['robots.txt asks search engines to skip some paths. Anyone can read it, so it can point straight to them.','Protect private pages with a login.'],
+['Encoding (Base64, ROT13) only changes how data looks. Encryption needs a secret key.','Use real encryption for secrets.'],
+['A cookie is stored on the visitor\'s device, so the visitor can edit it.','Check roles on the server.'],
+['SQL injection happens when typed text becomes part of a database command.','Use prepared statements.'],
+['Changing an ID to reach other people\'s data is called IDOR, a broken access control flaw.','On every request, check that the user owns the record.'],
+['Logs record who did what. Many failures followed by one success often means a guessed password.','Limit login attempts and use two-factor login.'],
+['Phishing relies on a fake sender, urgency and a link that goes somewhere else.','Open the site yourself instead of tapping the link.'],
+['Attackers build guesses from public details such as pets and years.','Use long random passwords and a password manager.'],
+['A port scan shows which services are listening. An unusual one deserves a look.','Close services you do not need.'],
+['Linux permissions say who can read, write and run a file.','Give only the access that is needed.'],
+['XSS lets an attacker\'s script run in other visitors\' browsers.','Escape output and set a Content Security Policy.'],
+['Path traversal uses ../ to leave the folder a program meant to stay in.','Allow only known file names.'],
+['A fast hash of a common word falls to a wordlist in moments.','Store passwords with bcrypt or Argon2, which are slow and salted.'],
+['Headers can reveal software and versions, which attackers match to known flaws.','Hide versions and, above all, keep software updated.'],
+['DNS tells the internet where a domain lives. TXT records hold free text.','Never put secrets in DNS.'],
+['Unencrypted protocols such as FTP send passwords as plain text.','Use SFTP and HTTPS.'],
+['Photos can carry the time, device and location they were taken.','Turn off location tags before sharing.'],
+['Git keeps every old version, including deleted secrets.','Keep keys out of code and revoke any that leak.'],
+['A sudo rule for one program can give away everything if that program can start others.','Review sudo rules carefully.'],
+['A firewall decides which services the outside world can reach.','Block by default, allow only what is needed.'],
+['The first bytes of a file (magic bytes) identify its real type, whatever its name says.','Check content, not just extensions.'],
+['Social engineering attacks people instead of computers.','Never share an OTP or password.'],
+['A common response cycle: identify, contain, eradicate, recover, then learn from it.','Keep tested backups and a written plan.']
+];
+
+
+function update(){var n=done.length;document.getElementById('count').textContent=n+' / 24 missions complete';document.getElementById('bar').value=n;document.getElementById('cert').hidden=n<24}
+M.forEach(function(m,i){
+ var d=el('details'),s=el('summary','Mission '+(i+1)+': '+m[0]),body=el('div'),flag=el('p',null,'flag');
+ d.append(s,el('p','Learn: '+L[i][0]),el('p','Task: '+m[1]),body);
+ function mark(){d.classList.add('done');s.textContent='\u2714 Mission '+(i+1)+': '+m[0]}
+ function win(f){flag.textContent='Flag captured: '+f+'\nDefend: '+L[i][1];flag.style.whiteSpace='pre-line';mark();if(done.indexOf(i)<0){done.push(i);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}update()}}
+ m[3](body,win);
+ var h=el('button','Hint','alt');h.type='button';h.onclick=function(){h.textContent='Hint: '+m[2]};
+ d.append(h,flag);if(done.indexOf(i)>-1)mark();
+ document.getElementById('rooms').appendChild(d)});
 document.getElementById('make').onclick=function(){
-var name=document.getElementById('name').value.trim();if(!name)return;
-var c=document.getElementById('cv'),x=c.getContext('2d');
-x.fillStyle='#031a4a';x.fillRect(0,0,1200,850);x.strokeStyle='#35e0d2';x.lineWidth=10;x.strokeRect(30,30,1140,790);x.textAlign='center';
-function t(s,y,size,col){x.fillStyle=col||'#eaf4ff';x.font='bold '+size+'px system-ui,sans-serif';x.fillText(s,600,y,1060)}
-t('PREYAR LABS',150,44,'#35e0d2');t('Certificate of Completion',260,62);t('This certifies that',350,28);t(name,450,72,'#ffd54a');
-t('completed all 10 beginner cyber security practice rooms',540,30);t(new Date().toLocaleDateString('en-IN',{dateStyle:'long'}),620,28);
-t('Preyar Piyush, creator',710,30);t('Practice certificate. Not an accredited or verified qualification.',780,22,'#9cc0e8');
-c.hidden=false;var a=document.getElementById('dl');a.href=c.toDataURL('image/png');a.hidden=false};
+ var name=document.getElementById('name').value.trim();if(!name)return;
+ var c=document.getElementById('cv'),x=c.getContext('2d');
+ x.fillStyle='#05080d';x.fillRect(0,0,1200,850);x.strokeStyle='#3dff8b';x.lineWidth=10;x.strokeRect(30,30,1140,790);x.textAlign='center';
+ function t(s,y,size,col){x.fillStyle=col||'#d6e2ee';x.font='bold '+size+'px system-ui,sans-serif';x.fillText(s,600,y,1060)}
+ t('PREYAR LABS',150,44,'#3dff8b');t('Certificate of Completion',260,62);t('This certifies that',350,28);t(name,450,72,'#ffd54a');
+ t('completed all 24 missions of Operation NovaCorp',540,30);t(new Date().toLocaleDateString('en-IN',{dateStyle:'long'}),620,28);
+ t('Preyar Piyush, creator',710,30);t('Practice certificate. Not an accredited or verified qualification.',780,22,'#8aa0b5');
+ c.hidden=false;var a=document.getElementById('dl');a.href=c.toDataURL('image/png');a.hidden=false};
 update();
 </script></body></html>
