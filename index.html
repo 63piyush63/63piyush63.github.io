@@ -917,6 +917,73 @@ window.__ok.common = 1;
 <!-- ===== END MARKER (must be the last script) ===== -->
 <script>window.__ok.end = 1;</script>
 <div aria-hidden="true" style="position:fixed;right:8px;bottom:6px;z-index:999;pointer-events:none;font:700 12px system-ui,sans-serif;color:#fff;opacity:.45;text-shadow:0 1px 2px #000">&copy; Preyar Piyush</div>
+<!-- CHATBOT -->
+<div id="pb">
+<button id="pbOpen" type="button" aria-expanded="false" aria-controls="pbBox"></button>
+<div id="pbBox" role="dialog" aria-label="Chat assistant" hidden>
+  <div class="pbHead"><b id="pbTitle"></b><button type="button" id="pbClose" aria-label="Close">&times;</button></div>
+  <div id="pbLog" aria-live="polite"></div>
+  <div id="pbChips"><button type="button" data-k="price"></button><button type="button" data-k="site"></button><button type="button" data-k="contact"></button></div>
+  <form id="pbForm"><input id="pbIn" autocomplete="off" aria-label="Message"><button id="pbSend"></button></form>
+</div></div>
+<style>
+#pbOpen{position:fixed;right:10px;bottom:28px;z-index:1000;border:0;border-radius:999px;padding:12px 16px;background:#2fd0c8;color:#032033;font:700 14px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+#pbBox{position:fixed;right:10px;bottom:28px;z-index:1001;width:min(340px,calc(100vw - 20px));background:#061a44;border:1px solid #35e0d2;border-radius:14px;color:#fff;font:14px/1.45 system-ui,sans-serif;overflow:hidden}
+#pbBox[hidden]{display:none}
+.pbHead{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0b2a6b}
+.pbHead button{background:none;border:0;color:#fff;font-size:22px}
+#pbLog{height:min(260px,40vh);overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+#pbLog div{max-width:85%;padding:8px 10px;border-radius:12px;background:#123a7d;white-space:pre-wrap;word-break:break-word}
+#pbLog div.me{align-self:flex-end;background:#2fd0c8;color:#032033}
+#pbLog a{color:#ffd54a;font-weight:700}
+#pbChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}
+#pbChips button{border:1px solid #35e0d2;background:transparent;color:#fff;border-radius:999px;padding:6px 10px}
+#pbForm{display:flex;gap:6px;padding:0 10px 10px}
+#pbIn{flex:1;min-width:0;border-radius:8px;border:1px solid #35e0d2;background:#020f2e;color:#fff;padding:9px;font-size:16px}
+#pbForm button{border:0;border-radius:8px;background:#2fd0c8;color:#032033;font-weight:700;padding:0 12px}
+</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)}, log=$('pbLog'), box=$('pbBox'), open=$('pbOpen');
+var DM='https://ig.me/m/63piyush63', lang='en';
+var T={
+ en:{open:'\uD83D\uDCAC Need a website?',title:'Preyar Piyush \u00b7 Auto chat',ph:'Type in English or Hindi...',send:'Send',
+  chips:{price:'Price',site:'I want a website',contact:'Contact'},
+  hello:'Hello! I am an automated assistant. Do you need a website? Type here or tap a button.',
+  price:'Websites start at \u20b94,999. The final price depends on what you need.\nWhat is your business?',
+  site:'Great! Send your name, your business and what you need on Instagram.',
+  contact:'The easiest way to reach me:',greet:'Hello! Ask me about website prices or getting a website made.',
+  other:'I do not have an answer for that. Please ask directly:',link:'Message on Instagram \u2192'},
+ hi:{open:'\uD83D\uDCAC वेबसाइट चाहिए?',title:'प्रेयर पीयूष \u00b7 ऑटो चैट',ph:'हिंदी या English में लिखें...',send:'भेजें',
+  chips:{price:'कीमत',site:'वेबसाइट बनवानी है',contact:'संपर्क'},
+  hello:'नमस्ते! मैं ऑटो असिस्टेंट हूँ। क्या आपको वेबसाइट बनवानी है? यहाँ लिखें या बटन दबाएँ।',
+  price:'वेबसाइट \u20b94,999 से शुरू होती है। आख़िरी कीमत आपकी ज़रूरत पर निर्भर करती है।\nआपका बिज़नेस क्या है?',
+  site:'ज़रूर! अपना नाम, बिज़नेस और क्या चाहिए, यह Instagram पर भेज दें।',
+  contact:'मुझसे बात करने का सबसे आसान तरीका:',greet:'नमस्ते! वेबसाइट की कीमत या बनवाने के बारे में पूछें।',
+  other:'इसका जवाब मेरे पास नहीं है। कृपया सीधे पूछें:',link:'Instagram पर मैसेज करें \u2192'}
+};
+function setLang(l){lang=l;var t=T[l];box.lang=l;open.textContent=t.open;$('pbTitle').textContent=t.title;$('pbIn').placeholder=t.ph;$('pbSend').textContent=t.send;
+  [].forEach.call(document.querySelectorAll('#pbChips button'),function(b){b.textContent=t.chips[b.getAttribute('data-k')]})}
+function say(text,me,link){var d=document.createElement('div');d.textContent=text;if(me)d.className='me';
+  if(link){var a=document.createElement('a');a.href=DM;a.target='_blank';a.rel='noopener';a.textContent='\n'+T[lang].link;d.appendChild(a)}
+  log.appendChild(d);log.scrollTop=log.scrollHeight}
+function kind(q){var s=q.toLowerCase();
+  if(/price|cost|kitn|paisa|rate|charge|budget|daam|4999|कीमत|कितन|दाम|पैस|रेट|खर्च/.test(s))return 'price';
+  if(/contact|number|call|whatsapp|insta|email|baat|संपर्क|नंबर|बात|कॉल/.test(s))return 'contact';
+  if(/website|site|banwa|banana|chahiye|वेबसाइट|साइट|बनवा|बनान|चाहिए/.test(s))return 'site';
+  if(/^(hi|hello|hey|namaste)\b|^(नमस्ते|हेलो|हाय)/.test(s))return 'greet';
+  return 'other'}
+function answer(k){say(T[lang][k],false,k==='site'||k==='contact'||k==='other')}
+function send(q){q=q.trim();if(!q)return;
+  if(/[\u0900-\u097F]/.test(q))setLang('hi');else if(/[a-z]/i.test(q))setLang('en');
+  say(q,true);answer(kind(q))}
+open.onclick=function(){box.hidden=false;open.hidden=true;open.setAttribute('aria-expanded','true');if(!log.firstChild)say(T[lang].hello)};
+$('pbClose').onclick=function(){box.hidden=true;open.hidden=false;open.setAttribute('aria-expanded','false')};
+$('pbForm').onsubmit=function(e){e.preventDefault();send($('pbIn').value);$('pbIn').value=''};
+[].forEach.call(document.querySelectorAll('#pbChips button'),function(b){b.onclick=function(){say(b.textContent,true);answer(b.getAttribute('data-k'))}});
+setLang('en');
+})();
+</script>
 </body>
 </html>
   
