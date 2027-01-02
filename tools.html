@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; img-src blob: data: 'self'; base-uri 'none'; form-action 'none'">
+<title>Hacker Tools | Preyar Piyush</title>
+<meta name="description" content="Free browser tools for ethical hackers by Preyar Piyush: encoder, command cheat sheet, password checker, bug report maker, photo metadata cleaner, link checker, roadmap and vulnerability news.">
+<link rel="canonical" href="https://63piyush63.github.io/tools.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:760px;padding:16px 16px 60px;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#031a4a;color:#eaf4ff;line-height:1.5}
+a{color:#35e0d2}
+h1{margin:8px 0 2px;font-size:1.6rem}
+h2{margin:0 0 8px;font-size:1.15rem}
+.mut{color:#9cc0e8;font-size:.86rem}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+button{border:0;border-radius:999px;padding:11px 14px;background:#2fd0c8;color:#032033;font-weight:700;font-size:.95rem;cursor:pointer}
+nav button{background:#123a7d;color:#fff}
+nav button.on{background:#fff;color:#031a4a}
+section{display:none;background:#08265c;border:1px solid #1e4a8f;border-radius:14px;padding:16px}
+section.on{display:block}
+label{display:block;margin:10px 0 4px;color:#9cc0e8;font-size:.88rem}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #2a5aa5;background:#020f2e;color:#eaf4ff;font-size:16px;font-family:inherit}
+textarea{min-height:90px;font-family:ui-monospace,monospace}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+pre,.out{background:#020f2e;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,monospace;margin:10px 0 0}
+pre:empty,.out:empty{display:none}
+.item{border-top:1px solid #1e4a8f;padding:10px 0}
+.item code{display:block;word-break:break-all;color:#7ff0e6}
+.item button{padding:5px 12px;font-size:.8rem;margin-top:6px}
+.check{display:flex;gap:10px;align-items:flex-start;color:#eaf4ff;font-size:.95rem;margin:8px 0}
+.check input{width:20px;height:20px;flex:none}
+progress,meter{width:100%;height:16px;margin-top:10px}
+img{max-width:100%;border-radius:8px;margin-top:10px}
+.wm{position:fixed;right:8px;bottom:6px;font-size:.72rem;color:rgba(255,255,255,.55);pointer-events:none}
+</style>
+</head>
+<body>
+<a href="/">&larr; Portfolio</a>
+<h1>Hacker Tools</h1>
+<p class="mut">Free tools for learning and authorised testing. What you type or upload stays on your device.</p>
+<nav id="nav"></nav>
+
+<section id="box" data-t="Toolbox">
+<h2>Encoder, hash and JWT toolbox</h2>
+<label for="tbIn">Input</label><textarea id="tbIn" spellcheck="false"></textarea>
+<div class="row" id="tbBtns"></div>
+<pre id="tbOut"></pre>
+<div class="row"><button data-copy="tbOut">Copy result</button></div>
+</section>
+
+<section id="cheat" data-t="Cheat Sheet">
+<h2>Command cheat sheet</h2>
+<p class="mut">Use these only on systems you own or have written permission to test.</p>
+<input type="search" id="csQ" placeholder="Search: nmap, git, permissions..." aria-label="Search commands">
+<div id="csList"></div>
+</section>
+
+<section id="pass" data-t="Password Checker">
+<h2>Password checker</h2>
+<label for="pwIn">Password</label><input id="pwIn" type="password" autocomplete="off">
+<label class="check"><input type="checkbox" id="pwShow">Show password</label>
+<meter id="pwM" min="0" max="100" low="40" high="70" optimum="90" value="0"></meter>
+<div class="out" id="pwOut"></div>
+<div class="row"><button id="pwGen">Make a strong password</button></div>
+<pre id="pwNew"></pre>
+<div class="row"><button data-copy="pwNew">Copy password</button></div>
+</section>
+
+<section id="report" data-t="Bug Report">
+<h2>Bug report maker</h2>
+<label for="rTitle">Title</label><input id="rTitle" placeholder="Stored XSS in comment box">
+<label for="rSev">Severity</label><select id="rSev"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+<label for="rUrl">Affected URL or component</label><input id="rUrl" placeholder="https://example.com/page">
+<label for="rSteps">Steps to reproduce (one per line)</label><textarea id="rSteps"></textarea>
+<label for="rImpact">Impact</label><textarea id="rImpact"></textarea>
+<label for="rFix">Suggested fix</label><textarea id="rFix"></textarea>
+<label for="rName">Your name</label><input id="rName">
+<label for="rMail">Send to (security email of the company)</label><input id="rMail" type="email" placeholder="security@example.com">
+<div class="row"><button id="rMake">Make report</button><button data-copy="rOut">Copy</button><button id="rSave">Download</button><button id="rSend">Email</button></div>
+<pre id="rOut"></pre>
+</section>
+
+<section id="meta" data-t="Photo Metadata">
+<h2>Photo metadata checker and cleaner</h2>
+<p class="mut">Choose a JPG photo to see hidden details such as camera, date and GPS location.</p>
+<input type="file" id="mdIn" accept="image/*" aria-label="Choose photo">
+<div class="out" id="mdOut"></div>
+<div class="row"><button id="mdClean" hidden>Download clean copy</button></div>
+</section>
+
+<section id="link" data-t="Link Checker">
+<h2>Suspicious link checker</h2>
+<label for="lkIn">Paste a link (do not open it)</label><input id="lkIn" autocomplete="off" spellcheck="false">
+<div class="row"><button id="lkGo">Check link</button></div>
+<div class="out" id="lkOut"></div>
+<p class="mut">This only looks at how the link is written. A link with no warnings can still be dangerous.</p>
+</section>
+
+<section id="road" data-t="Roadmap">
+<h2>Beginner to ethical hacker roadmap</h2>
+<progress id="rdP" value="0"></progress><div class="mut" id="rdT"></div>
+<div id="rdList"></div>
+</section>
+
+<section id="cve" data-t="CVE News">
+<h2>Vulnerabilities being attacked now</h2>
+<p class="mut">Latest entries from the CISA Known Exploited Vulnerabilities list.</p>
+<input type="search" id="cvQ" placeholder="Search: Microsoft, Android, CVE-..." aria-label="Search vulnerabilities">
+<div class="mut" id="cvS"></div><div id="cvList"></div>
+</section>
+
+<div class="wm">&copy; Preyar Piyush</div>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function copy(text,btn){if(!text)return;var done=function(ok){var o=btn.textContent;btn.textContent=ok?'Copied':'Copy failed';setTimeout(function(){btn.textContent=o},1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)});else done(false)}
+function save(blob,name){var a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+[].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){copy($(b.getAttribute('data-copy')).textContent,b)})});
+
+/* tabs */
+var secs=[].slice.call(document.querySelectorAll('section'));
+function show(id){secs.forEach(function(s){s.classList.toggle('on',s.id===id)});[].forEach.call($('nav').children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===id)});if(id==='cve')loadCve()}
+secs.forEach(function(s){var b=el('button',s.getAttribute('data-t'));b.setAttribute('data-k',s.id);b.addEventListener('click',function(){show(s.id);history.replaceState(null,'','#'+s.id)});$('nav').appendChild(b)});
+
+/* toolbox */
+var enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+function bytes(s){return Array.from(enc.encode(s))}
+function b64d(s){s=s.replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return dec.decode(Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)}))}
+function hash(alg){return function(s){return crypto.subtle.digest(alg,enc.encode(s)).then(function(h){return Array.from(new Uint8Array(h),function(x){return x.toString(16).padStart(2,'0')}).join('')})}}
+var ops={
+ 'Base64 encode':function(s){return btoa(bytes(s).map(function(x){return String.fromCharCode(x)}).join(''))},
+ 'Base64 decode':b64d,
+ 'URL encode':encodeURIComponent,
+ 'URL decode':decodeURIComponent,
+ 'Hex encode':function(s){return bytes(s).map(function(x){return x.toString(16).padStart(2,'0')}).join('')},
+ 'Hex decode':function(s){s=s.replace(/\s+|0x/g,'');if(s.length%2||/[^0-9a-f]/i.test(s))throw 0;return dec.decode(Uint8Array.from(s.match(/../g)||[],function(h){return parseInt(h,16)}))},
+ 'SHA-1':hash('SHA-1'),'SHA-256':hash('SHA-256'),'SHA-512':hash('SHA-512'),
+ 'Read JWT':function(s){var p=s.trim().split('.');if(p.length!==3)throw 0;var h=JSON.parse(b64d(p[0])),d=JSON.parse(b64d(p[1]));
+   var out='HEADER\n'+JSON.stringify(h,null,2)+'\n\nPAYLOAD\n'+JSON.stringify(d,null,2);
+   if(d.exp)out+='\n\nExpires: '+new Date(d.exp*1000).toLocaleString();return out+'\n\nThe signature is NOT verified.'}
+};
+Object.keys(ops).forEach(function(k){var b=el('button',k);b.addEventListener('click',function(){
+  Promise.resolve().then(function(){return ops[k]($('tbIn').value)}).then(function(r){$('tbOut').textContent=r},function(){$('tbOut').textContent='This input does not work with "'+k+'".'})});$('tbBtns').appendChild(b)});
+
+/* cheat sheet */
+var cmds=[
+['Linux','List all files, including hidden','ls -la'],['Linux','Show current folder','pwd'],['Linux','Find files by name','find . -name "*.txt"'],['Linux','Search text inside files','grep -rn "password" .'],['Linux','Make a script runnable','chmod +x script.sh'],['Linux','Show running processes','ps aux'],['Linux','Show listening ports','ss -tulpn'],['Linux','Follow a log file','tail -f /var/log/syslog'],['Linux','Find SUID files (privilege check)','find / -perm -4000 -type f 2>/dev/null'],['Linux','Check what you can run with sudo','sudo -l'],
+['Network','Show IP addresses','ip a'],['Network','Check if a host answers','ping -c 4 example.com'],['Network','DNS lookup','dig example.com ANY +short'],['Network','Domain registration details','whois example.com'],['Network','Show response headers','curl -I https://example.com'],
+['Nmap','Basic scan (try your own machine)','nmap 127.0.0.1'],['Nmap','Service versions and default scripts','nmap -sV -sC 192.168.1.10'],['Nmap','Scan all TCP ports','nmap -p- 192.168.1.10'],['Nmap','Find devices on your network','nmap -sn 192.168.1.0/24'],['Nmap','Save results to a file','nmap -sV -oN scan.txt 192.168.1.10'],
+['Git','Clone a repository','git clone https://github.com/user/repo.git'],['Git','See what changed','git status'],['Git','Commit all tracked changes','git commit -am "message"'],['Git','Send commits to GitHub','git push origin main'],['Git','Search history for a word','git log -p -S "password"'],
+['Files','Identify a file type','file unknown.bin'],['Files','Readable text in a file','strings unknown.bin'],['Files','Photo metadata','exiftool photo.jpg'],['Files','SHA-256 checksum','sha256sum file.iso']];
+function cheat(){var q=$('csQ').value.toLowerCase();$('csList').textContent='';
+  cmds.filter(function(c){return c.join(' ').toLowerCase().indexOf(q)>-1}).forEach(function(c){var d=el('div',null,'item');d.appendChild(el('div',c[0]+' \u00b7 '+c[1],'mut'));d.appendChild(el('code',c[2]));var b=el('button','Copy');b.addEventListener('click',function(){copy(c[2],b)});d.appendChild(b);$('csList').appendChild(d)});
+  if(!$('csList').children.length)$('csList').appendChild(el('p','No command found.','mut'))}
+$('csQ').addEventListener('input',cheat);cheat();
+
+/* password */
+var common=['123456','123456789','12345678','password','qwerty','111111','123123','abc123','password1','iloveyou','admin','welcome','india123','qwerty123','12345'];
+$('pwShow').addEventListener('change',function(){$('pwIn').type=this.checked?'text':'password'});
+$('pwIn').addEventListener('input',function(){var p=this.value,tips=[];if(!p){$('pwM').value=0;$('pwOut').textContent='';return}
+  var pool=(/[a-z]/.test(p)?26:0)+(/[A-Z]/.test(p)?26:0)+(/\d/.test(p)?10:0)+(/[^A-Za-z0-9]/.test(p)?33:0);
+  var score=Math.min(100,Math.round(p.length*Math.log2(pool)));
+  var bad=common.indexOf(p.toLowerCase())>-1;if(bad){score=5;tips.push('This is one of the most common passwords.')}
+  if(/(.)\1{2,}/.test(p)){score-=20;tips.push('Avoid repeated characters.')}
+  if(/1234|abcd|qwer|password|admin/i.test(p)){score-=25;tips.push('Avoid easy patterns and words.')}
+  if(/(19|20)\d\d/.test(p)){score-=10;tips.push('A year is easy to guess.')}
+  if(p.length<12){score=Math.min(score,60);tips.push('Use at least 12 characters.')}
+  score=Math.max(0,score);$('pwM').value=score;
+  $('pwOut').textContent=(score<40?'Weak':score<70?'Medium':'Strong')+(tips.length?'\n- '+tips.join('\n- '):'')+'\nThis is an estimate, not a guarantee.'});
+function rnd(n){var a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+$('pwGen').addEventListener('click',function(){var sets=['abcdefghijkmnpqrstuvwxyz','ABCDEFGHJKLMNPQRSTUVWXYZ','23456789','!@#$%^&*?-_'],all=sets.join(''),o=sets.map(function(s){return s[rnd(s.length)]});
+  while(o.length<18)o.push(all[rnd(all.length)]);for(var i=o.length-1;i>0;i--){var j=rnd(i+1),t=o[i];o[i]=o[j];o[j]=t}$('pwNew').textContent=o.join('')});
+
+/* bug report */
+function report(){var v=function(i){return $(i).value.trim()||'-'};var steps=$('rSteps').value.split('\n').map(function(s){return s.trim()}).filter(Boolean).map(function(s,i){return (i+1)+'. '+s}).join('\n')||'-';
+  var t='# '+v('rTitle')+'\n\nSeverity: '+v('rSev')+'\nAffected: '+v('rUrl')+'\nDate: '+new Date().toISOString().slice(0,10)+'\nReported by: '+v('rName')+'\n\n## Steps to reproduce\n'+steps+'\n\n## Impact\n'+v('rImpact')+'\n\n## Suggested fix\n'+v('rFix')+'\n';$('rOut').textContent=t;return t}
+$('rMake').addEventListener('click',report);
+$('rSave').addEventListener('click',function(){save(new Blob([report()],{type:'text/markdown'}),'bug-report.md')});
+$('rSend').addEventListener('click',function(){location.href='mailto:'+encodeURIComponent($('rMail').value.trim()).replace('%40','@')+'?subject='+encodeURIComponent('Security report: '+($('rTitle').value.trim()||'vulnerability'))+'&body='+encodeURIComponent(report())});
+
+/* photo metadata */
+function exif(buf){var v=new DataView(buf),out={};if(v.byteLength<4||v.getUint16(0)!==0xFFD8)return null;var p=2;
+  while(p+4<=v.byteLength){var m=v.getUint16(p);if((m&0xFF00)!==0xFF00||m===0xFFDA)break;var len=v.getUint16(p+2);
+    if(m===0xFFE1&&p+10<=v.byteLength&&v.getUint32(p+4)===0x45786966){tiff(p+10);break}p+=2+len}
+  function tiff(t){var le=v.getUint16(t)===0x4949,u16=function(o){return v.getUint16(o,le)},u32=function(o){return v.getUint32(o,le)};
+    function ifd(o,cb){var n=u16(t+o);for(var i=0;i<n;i++){var e=t+o+2+i*12;cb(u16(e),u16(e+2),u32(e+4),e+8)}}
+    function str(c,at){var s=c>4?t+u32(at):at,r='';for(var i=0;i<c-1&&i<200;i++)r+=String.fromCharCode(v.getUint8(s+i));return r.trim()}
+    function deg(at){var s=t+u32(at),r=0;for(var i=0;i<3;i++){var d=u32(s+i*8+4);r+=(d?u32(s+i*8)/d:0)/Math.pow(60,i)}return r}
+    var ex,gp,g={};
+    ifd(u32(t+4),function(tag,ty,c,at){if(tag===0x10F)out['Camera maker']=str(c,at);if(tag===0x110)out['Camera model']=str(c,at);if(tag===0x131)out.Software=str(c,at);if(tag===0x132)out.Date=str(c,at);if(tag===0x13B)out.Author=str(c,at);if(tag===0x8769)ex=u32(at);if(tag===0x8825)gp=u32(at)});
+    if(ex)ifd(ex,function(tag,ty,c,at){if(tag===0x9003)out['Taken on']=str(c,at);if(tag===0xA434)out.Lens=str(c,at)});
+    if(gp)ifd(gp,function(tag,ty,c,at){if(tag===1)g.ns=String.fromCharCode(v.getUint8(at));if(tag===2)g.lat=deg(at);if(tag===3)g.ew=String.fromCharCode(v.getUint8(at));if(tag===4)g.lon=deg(at)});
+    if(g.lat!=null&&g.lon!=null&&(g.lat||g.lon))out['GPS location']=(g.ns==='S'?-g.lat:g.lat).toFixed(5)+', '+(g.ew==='W'?-g.lon:g.lon).toFixed(5)}
+  return out}
+var photo=null;
+$('mdIn').addEventListener('change',function(){var f=this.files[0];photo=null;$('mdClean').hidden=true;if(!f)return;
+  f.arrayBuffer().then(function(b){var r;try{r=exif(b)}catch(e){r=undefined}
+    if(r===null)$('mdOut').textContent='This is not a JPG, so its metadata cannot be read here. The clean copy still removes it.';
+    else if(r===undefined)$('mdOut').textContent='The metadata in this photo could not be read. The clean copy still removes it.';
+    else{var k=Object.keys(r);$('mdOut').textContent=k.length?k.map(function(x){return x+': '+r[x]}).join('\n')+(r['GPS location']?'\n\nWarning: this photo shows where it was taken.':''):'No common metadata found.'}
+    photo=f;$('mdClean').hidden=false})});
+$('mdClean').addEventListener('click',function(){if(!photo)return;var url=URL.createObjectURL(photo),im=new Image();
+  im.onload=function(){var c=el('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+    c.toBlob(function(b){if(b)save(b,'clean-photo.jpg');else $('mdOut').textContent='This photo is too large to clean on this device.';URL.revokeObjectURL(url)},'image/jpeg',0.92)};
+  im.onerror=function(){$('mdOut').textContent='This photo format cannot be cleaned in your browser.'};im.src=url});
+
+/* link checker */
+$('lkGo').addEventListener('click',function(){var raw=$('lkIn').value.trim(),u;if(!raw){$('lkOut').textContent='';return}
+  try{u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:'http://'+raw)}catch(e){$('lkOut').textContent='This does not look like a valid link.';return}
+  var h=u.hostname,w=[];
+  if(u.protocol!=='https:')w.push('It does not use https.');
+  if(u.username||u.password)w.push('It has "@" before the real site name. This is a common trick.');
+  if(/^\d+\.\d+\.\d+\.\d+$/.test(h)||h.charAt(0)==='[')w.push('It uses a number (IP address) instead of a name.');
+  if(/(^|\.)xn--/.test(h))w.push('The name has look-alike foreign letters.');
+  if(/^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|cutt\.ly|is\.gd|rb\.gy|ow\.ly)$/.test(h))w.push('It is a short link, so the real site is hidden.');
+  if(h.split('.').length>4)w.push('It has many sub-domains.');
+  if((h.match(/-/g)||[]).length>=3)w.push('It has many hyphens.');
+  if(/\.(zip|mov|tk|ml|ga|cf|gq|top|xyz|click)$/.test(h))w.push('Its ending is often used in scams.');
+  if(/login|verify|secure|update|kyc|reward|free|gift|bank|account/i.test(h))w.push('The site name uses bait words.');
+  if(/\.(apk|exe|scr|bat|msi)$/i.test(u.pathname))w.push('It downloads an app or program.');
+  if(u.port)w.push('It uses an unusual port.');
+  $('lkOut').textContent='Real site: '+h+'\n\n'+(w.length?w.length+' warning(s):\n- '+w.join('\n- '):'No common warning signs found. Still check the site name carefully.')});
+
+/* roadmap */
+var road=[['Basics',['How computers and the internet work','Linux command line','Networking: IP, DNS, ports, HTTP','One programming language (Python)','Git and GitHub']],
+ ['Web security',['OWASP Top 10','Burp Suite basics','SQL injection and XSS in practice labs','Login and access control bugs']],
+ ['Practice',['TryHackMe beginner paths','PortSwigger Web Security Academy','OverTheWire Bandit','Hack The Box easy machines']],
+ ['Career',['Learn the law and the rules of scope','Write clear bug reports','Join a bug bounty platform','Publish write-ups on GitHub','Pick a certificate']]];
+var done={};try{done=JSON.parse(localStorage.getItem('pp-road'))||{}}catch(e){}
+var total=0;road.forEach(function(g){$('rdList').appendChild(el('label',g[0]));g[1].forEach(function(s){total++;var l=el('label',null,'check'),c=el('input');c.type='checkbox';c.checked=!!done[s];c.addEventListener('change',function(){if(c.checked)done[s]=1;else delete done[s];try{localStorage.setItem('pp-road',JSON.stringify(done))}catch(e){}prog()});l.appendChild(c);l.appendChild(document.createTextNode(s));$('rdList').appendChild(l)})});
+function prog(){var n=[].filter.call($('rdList').querySelectorAll('input'),function(c){return c.checked}).length;$('rdP').max=total;$('rdP').value=n;$('rdT').textContent=n+' of '+total+' done'}
+prog();
+
+/* cve news */
+var cves=null,busy=false;
+function drawCve(){if(!cves)return;var q=$('cvQ').value.toLowerCase();var list=cves.filter(function(c){return (c.cveID+' '+c.vendorProject+' '+c.product+' '+c.vulnerabilityName).toLowerCase().indexOf(q)>-1}).slice(0,25);
+  $('cvList').textContent='';list.forEach(function(c){var d=el('div',null,'item');d.appendChild(el('div',c.dateAdded+' \u00b7 '+c.vendorProject+' '+c.product,'mut'));var a=el('a',c.cveID);a.href='https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(c.cveID);a.target='_blank';a.rel='noopener noreferrer';d.appendChild(a);d.appendChild(el('div',c.shortDescription));$('cvList').appendChild(d)});
+  if(!list.length)$('cvList').appendChild(el('p','Nothing found.','mut'))}
+function loadCve(){if(cves||busy)return;busy=true;$('cvS').textContent='Loading...';
+  fetch('https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    cves=j.vulnerabilities.slice().sort(function(a,b){return b.dateAdded.localeCompare(a.dateAdded)});$('cvS').textContent='List updated: '+String(j.dateReleased).slice(0,10);drawCve()
+  }).catch(function(){$('cvS').textContent='Could not load the list. Open this tab again to retry.'}).then(function(){busy=false})}
+$('cvQ').addEventListener('input',drawCve);
+
+var start=location.hash.slice(1);show(secs.some(function(s){return s.id===start})?start:'box');
+})();
+</script>
+</body>
+</html>
